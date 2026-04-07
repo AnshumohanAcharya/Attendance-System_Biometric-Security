@@ -1,0 +1,45 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env/
+
+# ── Generated outputs (keep directory, ignore files) ─────────────────────────
+data/attendance/*.csv
+data/attendance/*.html
+data/attendance/*.xlsx
+data/attendance/*.log
+data/attendance/snapshots/
+
+# ── Input videos (typically large — do not commit) ───────────────────────────
+data/videos/
+
+# ── Student face images (may contain personal data) ──────────────────────────
+data/students/*/
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/

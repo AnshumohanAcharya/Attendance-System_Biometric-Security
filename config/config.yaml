@@ -1,0 +1,118 @@
+# =============================================================================
+#  Automated Video Attendance System — Configuration
+# =============================================================================
+#
+#  All parameters can be overridden via CLI flags (see python main.py --help).
+#  This file serves as the persistent default configuration.
+# =============================================================================
+
+# ── Video Source ──────────────────────────────────────────────────────────────
+video:
+  # Path to the input video file
+  path: "data/videos/lecture.mp4"
+
+  # Process 1 out of every N frames.
+  # Higher value = faster processing but may miss brief appearances.
+  # Recommended: 3–10 for classroom videos (typically 30 fps)
+  frame_skip: 5
+
+  # Scale factor applied before detection (0 < scale ≤ 1.0).
+  # 0.75 = good balance between speed and detection accuracy.
+  # Lower values (0.5) can miss faces at angles or with varied lighting.
+  resize_scale: 0.75
+
+  # Stop after this many raw frames (useful for quick testing).
+  # Set to null to process the entire video.
+  max_frames: null
+
+
+# ── Face Recognition ──────────────────────────────────────────────────────────
+recognition:
+  # Detection model:
+  #   "hog"  — Histogram of Oriented Gradients. Fast, CPU-only. Good for most use cases.
+  #   "cnn"  — Convolutional Neural Network. More accurate, works well with GPU.
+  model: "hog"
+
+  # Euclidean distance threshold for a face match.
+  # Lower value = stricter matching (fewer false positives, more false negatives).
+  # Typical range: 0.4 (strict) → 0.6 (lenient). Default: 0.55
+  # Use 0.55–0.60 for live webcam where lighting differs from registration photo.
+  tolerance: 0.55
+
+  # Minimum number of frames a student must appear in to be marked Present.
+  # Increase to reduce false positives; decrease for very short recordings.
+  min_detections: 3
+
+  # Number of upsampling passes before detection.
+  # Higher values find faces at angles / smaller faces. Default: 2
+  # Increase to 3 if faces are still missed; decrease to 1 for speed.
+  upsample_times: 2
+
+  # Number of re-samples when computing face encodings.
+  # Higher = more accurate encoding but slower. Range: 1–100. Default: 1
+  num_jitters: 1
+
+
+# ── Database ─────────────────────────────────────────────────────────────────
+database:
+  # SQLite file used by app.py (GUI mode) for persistent attendance history.
+  path: "data/attendance.db"
+
+
+# ── Student Database ──────────────────────────────────────────────────────────
+students:
+  # Directory containing student face images.
+  # Supported layouts:
+  #   Flat   : students/{ID}_{FirstName}_{LastName}.jpg
+  #   Nested : students/{ID}_{FirstName}_{LastName}/image01.jpg, image02.jpg …
+  directory: "data/students"
+
+  # Accepted image file extensions (case-insensitive)
+  image_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+
+
+# ── Output Reports ────────────────────────────────────────────────────────────
+output:
+  # Destination folder for all generated reports
+  directory: "data/attendance"
+
+  # Which report formats to generate. Any combination of: csv, html, excel
+  formats:
+    - csv
+    - html
+    - excel
+
+  # Prefix applied to every output filename (timestamp is appended automatically)
+  report_prefix: "attendance"
+
+  # Embed face snapshot thumbnails in the HTML report
+  include_images: true
+
+
+# ── Display ───────────────────────────────────────────────────────────────────
+display:
+  # Show a real-time annotated video window while processing.
+  # Disable (false) for headless/server environments.
+  show_video: true
+
+  # Overlay FPS counter on the video window
+  show_fps: true
+
+  # Draw bounding boxes and name labels around detected faces
+  annotate_faces: true
+
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  # Console log verbosity: DEBUG | INFO | WARNING | ERROR
+  level: "INFO"
+
+  # Save a log file alongside the reports
+  save_log: true
+
+  # Path for the log file
+  log_file: "data/attendance/system.log"
